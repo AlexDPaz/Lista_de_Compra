@@ -1,0 +1,200 @@
+:root {
+    /* Paleta Azul Petróleo */
+    --cor-principal: #0F4C5C; 
+    --cor-principal-hover: #0A3641;
+    --cor-secundaria: #3C8290;
+
+    /* Cores de Fundo e Estrutura */
+    --fundo: #F0F4F8; /* Fundo com um toque levemente azulado/frio */
+    --card: #FFFFFF;
+    --borda: #D6E4E5;
+
+    /* Textos */
+    --texto: #1F2937;
+    --texto-secundario: #6B7280;
+
+    /* Status e Ações */
+    --sucesso: #22C55E;
+    --erro: #EF4444;
+    --editar: #3B82F6;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--fundo);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 50px;
+}
+
+#cartao {
+    background: var(--card);
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(15, 76, 92, 0.12);
+    border: 1px solid var(--borda);
+    text-align: center;
+    animation: surgir 0.8s ease-out forwards;
+}
+
+h1 {
+    color: var(--cor-principal);
+    border-bottom: 3px solid var(--cor-secundaria);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    margin-top: 0;
+}
+
+h3 {
+    color: var(--texto);
+    margin-top: 30px;
+}
+
+/* --- Agrupamento de inputs --- */
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    flex: 1;
+    border: 2px solid var(--borda);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+.input-group input:focus {
+    border-color: var(--cor-principal);
+    box-shadow: 0 0 10px rgba(15, 76, 92, 0.2);
+}
+
+/* --- Botão Principal (Adicionar) --- */
+.btn-principal {
+    background: var(--cor-principal);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 12px;
+    padding: 14px;
+    font-weight: bold;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+.btn-principal:hover {
+    background: var(--cor-principal-hover);
+}
+
+/* --- Lista e Itens (Estilo Card) --- */
+#lista {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-top: 20px;
+}
+
+li {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+}
+
+li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(15, 76, 92, 0.12);
+}
+
+.info-item {
+    margin-bottom: 10px;
+    color: var(--texto);
+}
+
+/* --- Ações nos itens da lista (Botões Dinâmicos) --- */
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.acoes button {
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+/* Botão Comprar (Verde) */
+.btn-sucesso {
+    background-color: var(--sucesso);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(34, 197, 94, 0.2);
+}
+
+.btn-sucesso:hover {
+    background-color: #16a34a;
+    transform: translateY(-2px);
+}
+
+/* Botão Editar (Neutro com contorno) */
+.btn-editar {
+    background-color: transparent;
+    color: var(--texto);
+    border: 2px solid var(--borda);
+}
+
+.btn-editar:hover {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+/* Botão Excluir (Vermelho) */
+.btn-excluir {
+    background-color: var(--erro);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.btn-excluir:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* --- Status: Comprado --- */
+.comprado {
+    background: #ECFDF5;
+    border-left: 5px solid var(--sucesso);
+    opacity: 0.8;
+}
+
+.comprado strong {
+    text-decoration: line-through;
+    color: var(--texto-secundario);
+}
+
+/* --- Animações --- */
+@keyframes surgir {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}

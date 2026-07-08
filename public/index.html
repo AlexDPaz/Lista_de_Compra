@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras</title>
+    <link rel="stylesheet" href="css/styler.css">
+</head>
+<body>
+
+<div id="cartao">
+    <h1>Lista de Compras</h1>
+    
+    <ul id="lista"></ul>
+
+    <h3>Nova Compra</h3>
+    
+    <div class="input-group">
+        <input id="nome" placeholder="Nome">
+        <input id="categoria" placeholder="Categoria">
+    </div>
+    
+    <div class="input-group">
+        <input id="quantidade" type="number" placeholder="Quantidade">
+        <input id="preco" type="number" placeholder="Preço">
+    </div>
+
+    <button id="btnCadastrar" class="btn-principal" onclick="cadastrar()">Cadastrar</button>
+    <button id="btnSalvar" class="btn-principal" onclick="salvar()" style="display:none;">Salvar Alterações</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script/script.js"></script>
+</body>
+</html>
+
